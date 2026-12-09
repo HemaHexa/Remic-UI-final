@@ -1,21 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
-@source "../public/assets/bond-trader/legacy";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-ink: #172033;
-  --color-muted: #697386;
-  --color-line: #e6e9ef;
-  --color-navy: #17264b;
-  --color-teal: #0d8f8a;
-  --color-cream: #f6f7f9;
-  --color-green: #dff5ee;
-  --font-heading: 'Manrope', sans-serif;
-
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-border: hsl(var(--border));

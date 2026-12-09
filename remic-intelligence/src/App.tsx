@@ -11,7 +11,6 @@ import Mappings from '@/pages/mappings';
 import RemicViewer from '@/pages/remic-viewer';
 import Upload from '@/pages/upload';
 import Visualizations from '@/pages/visualizations';
-import BondTrader from '@/bond-trader/App.jsx';
 import NotFound from '@/pages/not-found';
 import {
   Route,
@@ -45,7 +44,6 @@ function Router() {
           <Route path="/remic-viewer" component={RemicViewer} />
           <Route path="/mappings" component={Mappings} />
           <Route path="/visualizations" component={Visualizations} />
-          <Route path="/bond-trader" component={BondTrader} />
           <Route path="/assistant" component={Assistant} />
           <Route component={NotFound} />
         </Switch>

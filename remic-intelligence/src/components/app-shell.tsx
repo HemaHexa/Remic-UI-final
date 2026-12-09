@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { fundManagerUrl, analystUrl } from "@/lib/remic-api";
+import { fundManagerUrl, analystUrl, bondTraderUrl } from "@/lib/remic-api";
 
 const navItems = [
   {
@@ -61,6 +61,7 @@ const navItems = [
     description: "Ask deal questions grounded in retrieved evidence",
     icon: Bot,
   },
+  
 ];
 
 const redirectItems = [
@@ -77,9 +78,9 @@ const redirectItems = [
     icon: TrendingUp,
   },
   {
-    href: "/bond-trader",
+    href: bondTraderUrl,
     label: "Bond Trader",
-    description: "Open cashflow, waterfall, and prepayment calculations",
+    description: "Open bond trader in a new tab",
     icon: CircleDollarSign,
   },
 ];
@@ -92,8 +93,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     () => navItems.find((item) => item.href === location) ?? navItems[0],
     [location],
   );
-
-  if (location === "/bond-trader") return <>{children}</>;
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground">
@@ -171,51 +170,28 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav className="space-y-1">
             {redirectItems.map((item) => {
               const Icon = item.icon;
-              const className = `group flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent/70 hover:text-white ${sidebarCollapsed ? "justify-center" : ""}`;
               return (
-                item.href === "/bond-trader" ? (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    title={sidebarCollapsed ? item.label : item.description}
-                    onClick={() => setMobileOpen(false)}
-                    data-testid={`link-nav-${item.label.toLowerCase().replaceAll(" ", "-")}`}
-                    className={className}
-                  >
-                    <Icon size={17} strokeWidth={1.8} />
-                    <span className={sidebarCollapsed ? "hidden" : ""}>
-                      {item.label}
-                    </span>
-                    {!sidebarCollapsed && (
-                      <ExternalLink
-                        size={13}
-                        className="ml-auto opacity-50 group-hover:opacity-80"
-                      />
-                    )}
-                  </Link>
-                ) : (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={sidebarCollapsed ? item.label : item.description}
-                    onClick={() => setMobileOpen(false)}
-                    data-testid={`link-nav-${item.label.toLowerCase().replaceAll(" ", "-")}`}
-                    className={className}
-                  >
-                    <Icon size={17} strokeWidth={1.8} />
-                    <span className={sidebarCollapsed ? "hidden" : ""}>
-                      {item.label}
-                    </span>
-                    {!sidebarCollapsed && (
-                      <ExternalLink
-                        size={13}
-                        className="ml-auto opacity-50 group-hover:opacity-80"
-                      />
-                    )}
-                  </a>
-                )
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={sidebarCollapsed ? item.label : item.description}
+                  onClick={() => setMobileOpen(false)}
+                  data-testid={`link-nav-${item.label.toLowerCase().replaceAll(" ", "-")}`}
+                  className={`group flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent/70 hover:text-white ${sidebarCollapsed ? "justify-center" : ""}`}
+                >
+                  <Icon size={17} strokeWidth={1.8} />
+                  <span className={sidebarCollapsed ? "hidden" : ""}>
+                    {item.label}
+                  </span>
+                  {!sidebarCollapsed && (
+                    <ExternalLink
+                      size={13}
+                      className="ml-auto opacity-50 group-hover:opacity-80"
+                    />
+                  )}
+                </a>
               );
             })}
           </nav>
